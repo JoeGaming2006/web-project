@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="TechStore Ultra - منصة التجارة الإلكترونية الرائدة في الشرق الأوسط">
+  <meta name="theme-color" content="#0f0c29">
+  <title>TechStore Ultra | منصة التسوق الذكية</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css.css">
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader" class="preloader">
+  <div class="preloader-content">
+    <div class="preloader-logo"><i class="fas fa-crown"></i> TechStore <span>Ultra</span></div>
+    <div class="preloader-spinner"></div>
+    <div class="preloader-text">جاري تحميل المنصة الذكية...</div>
+    <div class="preloader-progress"><div class="preloader-progress-bar" id="progressBar"></div></div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo" onclick="scrollToTop()"><i class="fas fa-crown"></i><span>TechStore <span class="logo-ultra">ULTRA</span></span></div>
+    <button class="close-sidebar" onclick="closeSidebar()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="sidebar-user" id="sidebarUser">
+    <div class="sidebar-avatar"><i class="fas fa-user-circle"></i></div>
+    <div id="sidebarAuthSection">
+      <button onclick="showLoginModal()">تسجيل الدخول</button>
+      <button onclick="showRegisterModal()">إنشاء حساب</button>
+    </div>
+    <div id="sidebarUserInfo" style="display:none">
+      <div id="sidebarUserName"></div>
+      <button onclick="logout()">تسجيل خروج</button>
+    </div>
+  </div>
+  <div class="sidebar-menu">
+    <a href="#" onclick="scrollToTop()"><i class="fas fa-home"></i> الرئيسية</a>
+    <a href="#" onclick="scrollToCategories()"><i class="fas fa-tags"></i> التصنيفات</a>
+    <a href="#" onclick="showFlashSale()"><i class="fas fa-bolt"></i> العروض الخاطفة</a>
+    <a href="#" onclick="showNewProducts()"><i class="fas fa-star"></i> المنتجات الجديدة</a>
+    <a href="#" onclick="showBestSellers()"><i class="fas fa-fire"></i> الأكثر مبيعاً</a>
+    <a href="#" onclick="openCartModal()"><i class="fas fa-shopping-cart"></i> السلة</a>
+    <a href="#" onclick="showWishlistPage()"><i class="fas fa-heart"></i> المفضلة</a>
+    <a href="#" onclick="showOrdersHistory()"><i class="fas fa-history"></i> طلباتي</a>
+    <a href="#" onclick="openWallet()"><i class="fas fa-wallet"></i> المحفظة</a>
+    <a href="#" onclick="openSupportChat()"><i class="fas fa-headset"></i> الدعم الفني</a>
+    <a href="#" id="adminSidebarLink" style="display:none" onclick="openAdminPanel()"><i class="fas fa-chart-line"></i> لوحة التحكم</a>
+  </div>
+  <div class="sidebar-footer">
+    <div class="social-links">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://wa.me/20123456789" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <div class="sidebar-version">الإصدار 3.0.0</div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <button class="menu-btn" onclick="openSidebar()"><i class="fas fa-bars"></i></button>
+    <div class="logo" onclick="scrollToTop()"><i class="fas fa-crown"></i><span>TechStore <span class="logo-ultra">ULTRA</span></span></div>
+    
+    <div class="search-container">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" id="globalSearch" placeholder="ابحث عن منتج...">
+      <div class="voice-search" onclick="startVoiceSearch()"><i class="fas fa-microphone"></i></div>
+      <div class="barcode-scanner" onclick="startBarcodeScanner()"><i class="fas fa-barcode"></i></div>
+    </div>
+    
+    <div class="nav-actions">
+      <div class="location-selector" onclick="showLocationModal()"><i class="fas fa-map-marker-alt"></i><span id="locationText">مصر</span></div>
+      <div class="points-display" id="pointsDisplay" style="display:none"><i class="fas fa-gem"></i><span id="userPoints">0</span></div>
+      <button class="icon-btn" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+      <div class="cart-icon" onclick="openCartModal()"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></div>
+      <div class="user-menu">
+        <button class="icon-btn" id="userBtn"><i class="fas fa-user-circle"></i></button>
+        <div class="user-dropdown" id="userDropdown">
+          <div id="authSection">
+            <button onclick="showLoginModal()"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+            <button onclick="showRegisterModal()"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
+          </div>
+          <div id="userInfoSection" style="display:none;">
+            <div class="user-welcome" id="welcomeUser"></div>
+            <button onclick="showOrdersHistory()"><i class="fas fa-history"></i> طلباتي</button>
+            <button onclick="showWishlistPage()"><i class="fas fa-heart"></i> المفضلة</button>
+            <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</button>
+          </div>
+          <div class="admin-link" id="adminLink" style="display:none;"><hr><button onclick="openAdminPanel()"><i class="fas fa-chart-line"></i> لوحة التحكم</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- BREAKING NEWS -->
+<div class="breaking-news"><div class="breaking-label">🔥 عروض حصرية</div><div class="breaking-text" id="breakingNews"></div><div class="breaking-label" id="liveCounter">👁️ 0</div></div>
+
+<!-- HERO SLIDER -->
+<section class="hero"><div class="hero-slider" id="heroSlider"></div><div class="hero-controls"><button class="hero-prev" onclick="prevSlide()"><i class="fas fa-chevron-right"></i></button><div class="hero-dots" id="heroDots"></div><button class="hero-next" onclick="nextSlide()"><i class="fas fa-chevron-left"></i></button></div></section>
+
+<!-- QUICK ACTIONS -->
+<div class="quick-actions">
+  <div class="quick-card" onclick="showFlashSale()"><i class="fas fa-bolt"></i><span>عروض خاطفة</span></div>
+  <div class="quick-card" onclick="showNewProducts()"><i class="fas fa-star"></i><span>جديد</span></div>
+  <div class="quick-card" onclick="showBestSellers()"><i class="fas fa-fire"></i><span>الأكثر مبيعاً</span></div>
+  <div class="quick-card" onclick="showAuction()"><i class="fas fa-gavel"></i><span>مزادات</span></div>
+  <div class="quick-card" onclick="showLiveStreaming()"><i class="fas fa-video"></i><span>بث مباشر</span></div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><i class="fas fa-box-open"></i><div><span class="stat-number" id="productCount">0</span><span>منتج</span></div></div>
+  <div class="stat-item"><i class="fas fa-users"></i><div><span class="stat-number" id="customerCount">0</span><span>عميل</span></div></div>
+  <div class="stat-item"><i class="fas fa-truck"></i><div><span class="stat-number">24</span><span>ساعة توصيل</span></div></div>
+  <div class="stat-item"><i class="fas fa-shield-alt"></i><div><span class="stat-number">100%</span><span>ضمان</span></div></div>
+</div>
+
+<!-- FLASH SALE -->
+<section class="flash-sale"><div class="section-header"><h2><i class="fas fa-bolt"></i> عروض الخاطفة <span class="flash-timer" id="flashTimer">23:59:59</span></h2><button onclick="showFlashSale()">عرض الكل</button></div><div class="flash-sale-slider" id="flashSaleProducts"></div></section>
+
+<!-- CATEGORIES -->
+<section class="categories"><div class="section-header"><h2><i class="fas fa-tags"></i> تسوق حسب التصنيف</h2><button onclick="showAllCategories()">عرض الكل</button></div><div class="categories-grid" id="categoriesGrid"></div></section>
+
+<!-- BRANDS -->
+<section class="brands"><div class="section-header"><h2><i class="fas fa-building"></i> أشهر الماركات</h2></div><div class="brands-slider" id="brandsSlider"></div></section>
+
+<!-- FILTERS BAR -->
+<div class="filters-bar"><div class="filters-container">
+  <select id="brandFilter"><option value="all">كل الماركات</option></select>
+  <select id="typeFilter"><option value="all">كل التصنيفات</option><option value="business">أعمال</option><option value="gaming">ألعاب</option><option value="student">طلاب</option></select>
+  <select id="priceSort"><option value="default">الترتيب</option><option value="low">السعر: من الأقل</option><option value="high">السعر: من الأعلى</option></select>
+  <div class="price-range-filter"><span>السعر:</span><input type="range" id="priceFilter" min="0" max="100000" value="100000"><span id="priceFilterValue">100,000</span></div>
+  <button class="filter-btn active" data-filter="all">الكل</button>
+  <button class="filter-btn" data-filter="discount">عروض</button>
+  <button class="filter-btn" data-filter="new">جديد</button>
+  <button class="clear-filters" onclick="clearAllFilters()">مسح الكل</button>
+</div></div>
+
+<!-- PRODUCTS SECTION -->
+<div class="products-section"><div class="products-header"><div class="products-title"><h3>المنتجات <span id="productsCount">0</span></h3><div class="view-toggle"><button class="view-btn active" data-view="grid"><i class="fas fa-th-large"></i></button><button class="view-btn" data-view="list"><i class="fas fa-list"></i></button></div></div></div><div class="products-grid" id="productsGrid"></div><div class="load-more-container"><button class="load-more-btn" onclick="loadMoreProducts()">تحميل المزيد</button></div></div>
+
+<!-- NEWSLETTER -->
+<section class="newsletter"><div class="newsletter-content"><i class="fas fa-envelope-open-text"></i><h3>اشترك في النشرة البريدية</h3><p>احصل على أحدث العروض والخصومات</p><div class="newsletter-form"><input type="email" id="newsletterEmail" placeholder="بريدك الإلكتروني"><button onclick="subscribeNewsletter()">اشترك</button></div></div></section>
+
+<!-- FOOTER -->
+<footer class="footer"><div class="footer-grid"><div class="footer-col"><h4>TechStore Ultra</h4><p>أكبر منصة تسوق إلكتروني في الشرق الأوسط</p><div class="footer-payment"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-paypal"></i></div></div><div class="footer-col"><h4>روابط سريعة</h4><a href="#" onclick="scrollToTop()">الرئيسية</a><a href="#" onclick="scrollToCategories()">التصنيفات</a><a href="#" onclick="showFlashSale()">العروض</a></div><div class="footer-col"><h4>خدمة العملاء</h4><a href="#" onclick="openSupportChat()">الدعم الفني</a><a href="#">الشروط والأحكام</a><a href="#">سياسة الخصوصية</a></div><div class="footer-col"><h4>تواصل معنا</h4><div class="footer-social"><a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a><a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a><a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a><a href="https://wa.me/20123456789" target="_blank"><i class="fab fa-whatsapp"></i></a></div></div></div><div class="footer-bottom"><span>© 2024 TechStore Ultra</span></div></footer>
+
+<!-- MODALS -->
+<div id="cartModal" class="modal"><div class="modal-content modal-lg"><div class="modal-header"><h3><i class="fas fa-shopping-cart"></i> سلة التسوق</h3><button class="modal-close" onclick="closeModal('cartModal')">&times;</button></div><div class="modal-body"><div class="cart-items" id="cartItems"></div><div class="cart-coupon"><input type="text" id="couponCode" placeholder="كود الخصم"><button onclick="applyCoupon()">تطبيق</button></div><div class="cart-summary"><div class="summary-row"><span>المجموع:</span><span id="cartSubtotal">0</span></div><div class="summary-row"><span>الضريبة 14%:</span><span id="cartTax">0</span></div><div class="summary-row"><span>الشحن:</span><span id="cartShipping">50 ج.م</span></div><div class="summary-row total"><span>الإجمالي:</span><span id="cartTotal">0</span></div><button class="checkout-btn" onclick="proceedToCheckout()">إتمام الشراء</button></div></div></div></div>
+
+<div id="checkoutModal" class="modal"><div class="modal-content modal-lg"><div class="modal-header"><h3>إتمام الطلب</h3><button class="modal-close" onclick="closeModal('checkoutModal')">&times;</button></div><div class="modal-body"><div class="checkout-steps"><div class="step active" data-step="1">1. العنوان</div><div class="step" data-step="2">2. الدفع</div><div class="step" data-step="3">3. التأكيد</div></div><div id="step1" class="checkout-step active"><input type="text" id="fullName" placeholder="الاسم الكامل"><input type="tel" id="phone" placeholder="رقم الهاتف"><input type="text" id="address" placeholder="العنوان"><button onclick="nextStep()">التالي</button></div><div id="step2" class="checkout-step"><div class="payment-methods"><div class="payment-method active" data-method="card">بطاقة ائتمان</div><div class="payment-method" data-method="cash">كاش عند الاستلام</div></div><button onclick="prevStep()">السابق</button><button onclick="nextStep()">التالي</button></div><div id="step3" class="checkout-step"><div class="order-summary" id="orderSummary"></div><button onclick="prevStep()">تعديل</button><button class="confirm-order" onclick="placeOrder()">تأكيد الطلب</button></div></div></div></div>
+
+<div id="loginModal" class="modal"><div class="modal-content"><div class="modal-header"><h3>تسجيل الدخول</h3><button class="modal-close" onclick="closeModal('loginModal')">&times;</button></div><div class="modal-body"><input type="email" id="loginEmail" placeholder="البريد الإلكتروني"><input type="password" id="loginPassword" placeholder="كلمة المرور"><button onclick="login()">دخول</button><p>ليس لديك حساب؟ <a href="#" onclick="switchToRegister()">إنشاء حساب</a></p></div></div></div>
+
+<div id="registerModal" class="modal"><div class="modal-content"><div class="modal-header"><h3>إنشاء حساب</h3><button class="modal-close" onclick="closeModal('registerModal')">&times;</button></div><div class="modal-body"><input type="text" id="regName" placeholder="الاسم"><input type="email" id="regEmail" placeholder="البريد"><input type="password" id="regPassword" placeholder="كلمة المرور"><input type="password" id="regConfirm" placeholder="تأكيد كلمة المرور"><button onclick="register()">تسجيل</button><p>لديك حساب؟ <a href="#" onclick="switchToLogin()">تسجيل الدخول</a></p></div></div></div>
+
+<div id="reviewModal" class="modal"><div class="modal-content"><div class="modal-header"><h3>تقييم المنتج</h3><button class="modal-close" onclick="closeModal('reviewModal')">&times;</button></div><div class="modal-body"><div class="stars-input" id="starsInput"><i class="far fa-star" data-rating="1"></i><i class="far fa-star" data-rating="2"></i><i class="far fa-star" data-rating="3"></i><i class="far fa-star" data-rating="4"></i><i class="far fa-star" data-rating="5"></i></div><textarea id="reviewText" placeholder="رأيك في المنتج..." rows="4"></textarea><button onclick="submitReview()">إرسال التقييم</button></div></div></div>
+
+<!-- SUPPORT CHAT -->
+<div class="support-chat" onclick="openSupportChat()"><i class="fas fa-headset"></i><span class="chat-badge">1</span></div>
+<div id="chatModal" class="chat-modal" style="display:none"><div class="chat-header"><span><i class="fas fa-headset"></i> الدعم الفني</span><button onclick="closeChat()">&times;</button></div><div class="chat-messages" id="chatMessages"><div class="chat-message bot">مرحباً! كيف يمكنني مساعدتك؟</div></div><div class="chat-input"><input type="text" id="chatInput" placeholder="اكتب رسالتك..."><button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button></div></div>
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+<div id="toast" class="toast hidden"></div>
+
+<script src="js.js"></script>
+</body>
+</html>
